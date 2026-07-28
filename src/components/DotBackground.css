@@ -1,0 +1,17 @@
+.dot-background {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--bg-page);
+  background-image: radial-gradient(var(--bg-dots) 0.65px, transparent 0.65px);
+  background-size: 10px 10px;
+  background-position: 0 0;
+  will-change: background-position;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dot-background {
+    will-change: auto;
+  }
+}

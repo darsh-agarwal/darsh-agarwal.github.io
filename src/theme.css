@@ -1,0 +1,110 @@
+:root {
+  color-scheme: light;
+  --bg-page: #ffffff;
+  --bg-dots: #6abcef;
+  --bg-card: #fff4e8;
+  --bg-card-hover: #ffe8d4;
+  --bg-card-muted: #f7f7f7;
+  --bg-card-muted-hover: #ececec;
+  --bg-surface: #ffffff;
+  --bg-code: #ffffff;
+  --text-primary: #333333;
+  --text-secondary: #555555;
+  --text-muted: #666666;
+  --text-subtle: #777777;
+  --text-heading: #111111;
+  --text-inverse: #ffffff;
+  --text-link: #007bff;
+  --text-link-hover: #0056b3;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-btn: rgba(0, 0, 0, 0.22);
+  --header-bg: rgba(255, 255, 255, 0.65);
+  --header-border: rgba(255, 255, 255, 0.5);
+  --header-shadow: rgba(0, 0, 0, 0.06);
+  --btn-bg: #333333;
+  --btn-bg-hover: #111111;
+  --btn-text: #ffffff;
+  --btn-outline-bg: #ffffff;
+  --btn-outline-text: #333333;
+  --btn-outline-border: #333333;
+  --btn-outline-hover: #f0f0f0;
+  --btn-ghost-hover: rgba(0, 0, 0, 0.04);
+  --toast-bg: #111111;
+  --toast-text: #ffffff;
+  --tag-bg: #007bff;
+  --tag-text: #ffffff;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg-page: #0f1117;
+  --bg-dots: #2a4a6b;
+  --bg-card: #1a1f2e;
+  --bg-card-hover: #232a3d;
+  --bg-card-muted: #1a1f2e;
+  --bg-card-muted-hover: #232a3d;
+  --bg-surface: #151922;
+  --bg-code: #0d1017;
+  --text-primary: #e8eaed;
+  --text-secondary: #b8bcc4;
+  --text-muted: #9aa0ab;
+  --text-subtle: #8b919c;
+  --text-heading: #f5f6f8;
+  --text-inverse: #0f1117;
+  --text-link: #6eb6ff;
+  --text-link-hover: #9eceff;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-btn: rgba(255, 255, 255, 0.2);
+  --header-bg: rgba(15, 17, 23, 0.82);
+  --header-border: rgba(255, 255, 255, 0.06);
+  --header-shadow: rgba(0, 0, 0, 0.35);
+  --btn-bg: #e8eaed;
+  --btn-bg-hover: #ffffff;
+  --btn-text: #0f1117;
+  --btn-outline-bg: transparent;
+  --btn-outline-text: #e8eaed;
+  --btn-outline-border: #5c6370;
+  --btn-outline-hover: rgba(255, 255, 255, 0.06);
+  --btn-ghost-hover: rgba(255, 255, 255, 0.06);
+  --toast-bg: #e8eaed;
+  --toast-text: #0f1117;
+  --tag-bg: #3d8bfd;
+  --tag-text: #0f1117;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  color: var(--text-heading);
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu',
+    'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.25s ease, color 0.25s ease;
+  overflow-x: hidden;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+}

@@ -1,70 +1,63 @@
-# Getting Started with Create React App
+# Portfolio Website + Blog
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+This project is a React portfolio with:
+- static pages (`About`, `My Work`, `Creative`, `Resume`)
+- Markdown-based blog posts (Jekyll/Hugo-style frontmatter)
+- GitHub Pages deployment support
 
-## Available Scripts
+## Local Development
 
-In the project directory, you can run:
+```bash
+npm install
+npm start
+```
 
-### `npm start`
+## Blog Posts (Markdown Only)
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+Put `.md` files in `public/blogs/`. Each file should start with frontmatter:
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+```md
+---
+title: My Post Title
+date: 2025-05-28
+---
 
-### `npm test`
+Your content here...
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+- The filename becomes the URL slug (`my-post.md` -> `?post=my-post`).
+- On `npm start` / `npm run build`, posts are auto-discovered and written to `public/blog-manifest.json`.
+- No CSV or database needed.
 
-### `npm run build`
+### Create a new post quickly
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+```bash
+npm run new:post -- --title "How I Built This"
+```
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+Optional flags: `--slug your-slug`, `--date YYYY-MM-DD`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+### Manual workflow
 
-### `npm run eject`
+1. Add `public/blogs/your-post.md` with frontmatter.
+2. Commit and push.
+3. Run `npm run deploy`.
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+## Deploy To GitHub Pages
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+1. Create a GitHub repository for this project.
+2. Push your code to the `main` branch.
+3. Deploy:
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm run deploy
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+4. In GitHub: **Settings -> Pages** -> source `gh-pages` branch.
+5. Site URL: `https://<your-github-username>.github.io/<repo-name>/`
 
-## Learn More
+## Notes
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+- `HashRouter` is used so deep links work on GitHub Pages.
+- Add `public/resume.pdf` to enable the resume page.
+- View counts are stored in the visitor's browser only (not server-side analytics).

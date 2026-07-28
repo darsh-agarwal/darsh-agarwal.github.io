@@ -1,8 +1,13 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import { initTheme } from './utils/theme';
+import './theme.css';
 import './index.css';
+import './components/SiteButton.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+
+initTheme();
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(

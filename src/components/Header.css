@@ -1,0 +1,231 @@
+.header {
+  width: 100%;
+  padding: 12px 16px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100;
+  box-sizing: border-box;
+  background: var(--header-bg);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border-bottom: 1px solid var(--header-border);
+  box-shadow: 0 4px 24px var(--header-shadow);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.header-menu-btn {
+  display: none;
+  width: 38px;
+  height: 38px;
+  border: 1.5px solid var(--border-btn);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.header-nav {
+  list-style-type: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 0;
+  padding: 0;
+}
+
+.header-nav li {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+.header-link {
+  text-decoration: none;
+  font-size: clamp(14px, 2.5vw, 17px);
+  color: var(--text-primary);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.header-link:hover,
+.header-link.active {
+  color: var(--text-heading);
+}
+
+.header-link-btn {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.header-actions {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.header-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  border: none;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  animation: backdrop-in 0.2s ease;
+}
+
+.header-drawer {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 160;
+  width: min(280px, 82vw);
+  height: 100%;
+  padding: 0;
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-color);
+  box-shadow: 8px 0 32px var(--header-shadow);
+  transform: translateX(-100%);
+  transition: transform 0.28s ease;
+  overflow-y: auto;
+}
+
+.header-drawer--open {
+  transform: translateX(0);
+}
+
+.header-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.header-drawer-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  font-family: Monaco, Menlo, monospace;
+}
+
+.header-drawer-close {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid var(--border-btn);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.header-drawer-nav {
+  list-style: none;
+  margin: 0;
+  padding: 8px 0;
+}
+
+.header-drawer-nav li {
+  margin: 0;
+}
+
+.header-drawer-link {
+  display: block;
+  padding: 14px 18px;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 500;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.header-drawer-link:hover,
+.header-drawer-link.active {
+  background: var(--btn-ghost-hover);
+  color: var(--text-heading);
+}
+
+@keyframes backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 768px) {
+  .header {
+    padding: 10px 12px;
+  }
+
+  .header-inner {
+    justify-content: space-between;
+  }
+
+  .header-menu-btn {
+    display: inline-flex;
+  }
+
+  .header-nav--desktop {
+    display: none;
+  }
+
+  .header-actions {
+    display: flex;
+  }
+
+  .header-backdrop {
+    display: block;
+  }
+
+  .header-drawer {
+    display: block;
+  }
+}
+
+@media (min-width: 769px) {
+  .header-backdrop,
+  .header-drawer {
+    display: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-resume-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .header-theme-toggle {
+    width: 30px;
+    height: 30px;
+    font-size: 14px;
+  }
+}

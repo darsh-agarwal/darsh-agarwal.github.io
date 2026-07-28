@@ -1,0 +1,78 @@
+/* MyWork.css */
+.work-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 800px;
+  padding: 0 16px 20px;
+}
+
+.work-page h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  width: 100%;
+  text-align: left;
+  margin: 0 0 20px;
+}
+
+.work-page h2 {
+  font-size: clamp(20px, 4vw, 24px);
+  width: 100%;
+  text-align: left;
+  margin-bottom: 20px;
+  color: var(--text-heading);
+}
+
+.project-list,
+.publication-list {
+  width: 100%;
+  max-width: 800px;
+  margin-bottom: 40px;
+}
+
+.project-item,
+.publication-item {
+  background-color: var(--bg-card-muted);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  transition: background-color 0.2s ease;
+}
+
+.project-item:hover,
+.publication-item:hover {
+  background-color: var(--bg-card-muted-hover);
+}
+
+.project-item a,
+.publication-item a {
+  text-decoration: none;
+  color: var(--text-link);
+}
+
+.project-item a:hover,
+.publication-item a:hover {
+  text-decoration: underline;
+  color: var(--text-link-hover);
+}
+
+.awards-section {
+  width: 100%;
+  max-width: 800px;
+  background-color: var(--bg-card-muted);
+  padding: 15px;
+  border-radius: 8px;
+  margin-bottom: 40px;
+}
+
+@media (max-width: 480px) {
+  .work-page {
+    padding: 0 8px 16px;
+  }
+
+  .project-item,
+  .publication-item,
+  .awards-section {
+    padding: 12px;
+  }
+}

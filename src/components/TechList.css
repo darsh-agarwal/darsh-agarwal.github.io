@@ -1,0 +1,82 @@
+/* TechList.css */
+.tech-list {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.tech-list h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  margin-bottom: 10px;
+  padding: 10px;
+  text-align: left;
+  color: var(--text-heading);
+}
+
+.tech-container {
+  display: flex;
+  align-items: center;
+  justify-content: left;
+  gap: 20px;
+  background-color: var(--bg-card);
+  margin-bottom: 2%;
+  border-radius: 8px;
+  padding: 8px 0;
+}
+
+.tech-list p {
+  font-size: clamp(14px, 2.5vw, 16px);
+  margin-left: 20px;
+  padding: 8px 12px;
+  border-radius: 10%;
+  font-family: Monaco;
+  font-weight: bold;
+  color: var(--text-secondary);
+  text-align: left;
+  width: 22%;
+  flex-shrink: 0;
+}
+
+.tech-list ul {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: left;
+  gap: 10px;
+  width: 78%;
+}
+
+.tech-list li {
+  background-color: var(--tag-bg);
+  color: var(--tag-text);
+  padding: 8px 12px;
+  border-radius: 10%;
+  font-size: clamp(12px, 2.5vw, 14px);
+  font-family: Monaco;
+}
+
+.tech-list li:hover {
+  transform: scale(1.1);
+}
+
+@media (max-width: 640px) {
+  .tech-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .tech-list p {
+    width: 100%;
+    margin-left: 0;
+    padding: 0;
+  }
+
+  .tech-list ul {
+    width: 100%;
+  }
+}

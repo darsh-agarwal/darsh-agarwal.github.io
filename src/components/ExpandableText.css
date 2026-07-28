@@ -1,0 +1,20 @@
+.expandable-text-summary {
+  margin: 8px 0 0;
+  color: var(--text-secondary);
+  font-family: Monaco, Menlo, monospace;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.expandable-text-list {
+  margin: 8px 0 0;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  font-family: Monaco, Menlo, monospace;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.expandable-text-list li {
+  margin-bottom: 6px;
+}

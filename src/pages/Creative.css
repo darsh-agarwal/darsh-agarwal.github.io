@@ -1,0 +1,48 @@
+.creative-page {
+  width: min(1100px, 92%);
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  color: var(--text-heading);
+}
+
+.creative-header {
+  margin-bottom: 32px;
+  text-align: center;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+}
+
+.creative-header h1 {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--text-heading);
+}
+
+.creative-subtitle {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.creative-status {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+@media (max-width: 480px) {
+  .creative-page {
+    width: 100%;
+    padding: 16px 12px 32px;
+  }
+
+  .creative-header {
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+  }
+}

@@ -1,0 +1,31 @@
+/* ProjectList.css */
+.project-list {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px 0;
+}
+
+.project-item {
+  background-color: var(--bg-card-muted);
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+}
+
+.project-item:hover {
+  background-color: var(--bg-card-muted-hover);
+}
+
+.project-item h3 {
+  font-size: clamp(17px, 4vw, 20px);
+  margin-bottom: 5px;
+  color: var(--text-heading);
+}
+
+.project-tech {
+  margin: 4px 0 0;
+  color: var(--text-subtle);
+  font-size: 14px;
+  font-style: italic;
+}

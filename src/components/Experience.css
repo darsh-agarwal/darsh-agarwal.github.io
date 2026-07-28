@@ -1,0 +1,136 @@
+/* Experience.css */
+.experience {
+    width: 100%;
+    max-width: 800px;
+    margin: 20px 0;
+    text-align: center;
+  }
+  .experience h1 {
+    font-size: clamp(24px, 5vw, 32px);
+    margin-bottom: 20px;
+    padding: 10px;
+    text-align: left;
+  }
+
+  .experience h2 {
+    font-size: clamp(20px, 4vw, 24px);
+    margin-bottom: 20px;
+  }
+  
+  .experience-item {
+    background-color: var(--bg-card);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    text-align: left;
+  }
+  
+  .experience-company {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .experience-company-logo {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    object-fit: contain;
+    flex-shrink: 0;
+    background: var(--bg-surface);
+  }
+
+  .experience-company-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-heading);
+    text-decoration: none;
+    font-family: Monaco, Menlo, monospace;
+    transition: color 0.2s ease;
+  }
+
+  a.experience-company-name:hover {
+    color: var(--text-link);
+    text-decoration: underline;
+  }
+
+  .experience-role {
+    font-size: clamp(18px, 4vw, 22px);
+    margin: 0 0 5px;
+  }
+
+  .academic-engagement {
+    margin-top: 8px;
+  }
+  
+  .experience-period,
+  .experience-meta,
+  .experience-summary {
+    margin: 5px 0;
+    color: var(--text-secondary);
+    font-family: Monaco, Menlo, monospace;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  .experience-meta {
+    font-size: 14px;
+  }
+
+  .experience-section-title {
+    font-size: clamp(22px, 4.5vw, 28px);
+    margin: 28px 0 16px;
+    text-align: left;
+  }
+
+  .past-work-section {
+    margin-top: 24px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .past-work-toggle {
+    display: block;
+    margin: 0 auto;
+    padding: 10px 28px;
+  }
+
+  .past-work-list {
+    width: 100%;
+    margin-top: 20px;
+    animation: past-work-reveal 0.35s ease;
+  }
+
+  @keyframes past-work-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .experience {
+      margin: 12px 0;
+    }
+
+    .experience h1 {
+      padding: 6px 0;
+    }
+
+    .experience-item {
+      padding: 12px;
+    }
+
+    .experience-period,
+    .experience-meta,
+    .experience-summary {
+      font-size: 13px;
+    }
+  }
