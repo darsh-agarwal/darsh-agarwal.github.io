@@ -1,5 +1,6 @@
 import React from 'react';
 import { education } from '../data/profile';
+import ExpandableText from './ExpandableText';
 import './Experience.css';
 
 const EducationBlock = () => {
@@ -14,7 +15,15 @@ const EducationBlock = () => {
         <p className="experience-meta">
           CGPA: {education.cgpa} · {education.specialization}
         </p>
-        <p className="experience-summary">{education.summary}</p>
+        {education.highlights?.length ? (
+          <ExpandableText
+            items={education.highlights}
+            summary={education.summary}
+            keepSummaryWhenExpanded
+          />
+        ) : (
+          <p className="experience-summary">{education.summary}</p>
+        )}
       </div>
     </div>
   );

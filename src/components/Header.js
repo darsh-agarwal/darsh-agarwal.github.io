@@ -1,22 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { person } from '../data/profile';
-import { downloadResume } from '../utils/downloadResume';
 import { getTheme, toggleTheme } from '../utils/theme';
-import Toast from './Toast';
 import './SiteButton.css';
 import './Header.css';
 
+// The first three scroll to a section of the single home page; the last is
+// its own page.
 const NAV_ITEMS = [
   { to: '/', label: 'About Me' },
-  { to: '/my-work', label: 'My Work' },
-  { to: '/blog', label: 'Blog' },
+  { to: '/experience', label: 'Experience' },
+  { to: '/work', label: 'My Work' },
+  // Blog hidden until the first post; the /blog route still works.
   { to: '/creative', label: 'Creative' },
 ];
 
 const Header = () => {
   const location = useLocation();
-  const [toast, setToast] = useState('');
   const [theme, setTheme] = useState(getTheme);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -30,12 +29,6 @@ const Header = () => {
       document.body.style.overflow = '';
     };
   }, [menuOpen]);
-
-  const handleResumeDownload = () => {
-    downloadResume();
-    setToast('Resume download started!');
-    setMenuOpen(false);
-  };
 
   const navLink = (to, label, className = 'header-link') => (
     <li key={to}>
@@ -68,15 +61,6 @@ const Header = () => {
             <li>
               <button
                 type="button"
-                className="header-link header-link-btn"
-                onClick={handleResumeDownload}
-              >
-                Download Resume
-              </button>
-            </li>
-            <li>
-              <button
-                type="button"
                 className="header-theme-toggle"
                 onClick={() => setTheme(toggleTheme())}
                 aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
@@ -88,13 +72,6 @@ const Header = () => {
           </ul>
 
           <div className="header-actions">
-            <button
-              type="button"
-              className="header-resume-btn"
-              onClick={handleResumeDownload}
-            >
-              Resume
-            </button>
             <button
               type="button"
               className="header-theme-toggle"
@@ -133,8 +110,6 @@ const Header = () => {
           {NAV_ITEMS.map(({ to, label }) => navLink(to, label, 'header-drawer-link'))}
         </ul>
       </aside>
-
-      <Toast message={toast} onDone={() => setToast('')} />
     </>
   );
 };

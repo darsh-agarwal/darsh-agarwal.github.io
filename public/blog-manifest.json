@@ -1,10 +1,1 @@
-[
-  {
-    "slug": "first-blog-post",
-    "title": "First Blog Post",
-    "date": "2024-01-01",
-    "path": "/blogs/first-blog-post.md",
-    "excerpt": "Welcome to my blog — posts are written in Markdown and rendered here.",
-    "readTime": "1 min read"
-  }
-]
+[]

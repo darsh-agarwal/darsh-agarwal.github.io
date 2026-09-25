@@ -1,0 +1,157 @@
+/* NewsFeed.css — a dated lineage of announcements */
+.news {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px 0;
+}
+
+.news h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  margin-bottom: 20px;
+  padding: 10px;
+  text-align: left;
+}
+
+.news-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 10px;
+}
+
+.news-item {
+  display: grid;
+  grid-template-columns: 96px 14px 1fr;
+  column-gap: 14px;
+  padding-bottom: 18px;
+  font-family: Monaco, Menlo, monospace;
+}
+
+.news-item:last-child {
+  padding-bottom: 0;
+}
+
+.news-date {
+  grid-column: 1;
+  grid-row: 1;
+  text-align: right;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--text-subtle);
+  white-space: nowrap;
+}
+
+/* Connecting line + node */
+.news-rail {
+  grid-column: 2;
+  grid-row: 1;
+  position: relative;
+}
+
+.news-rail::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: -18px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--border-color);
+}
+
+.news-item:first-child .news-rail::before {
+  top: 9px;
+}
+
+.news-item:last-child .news-rail::before {
+  bottom: auto;
+  height: 0;
+}
+
+.news-dot {
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  transform: translateX(-50%);
+  background: var(--bg-page);
+  border: 2px solid var(--text-subtle);
+}
+
+.news-item:first-child .news-dot {
+  background: var(--text-link);
+  border-color: var(--text-link);
+}
+
+.news-body {
+  grid-column: 3;
+  grid-row: 1;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.news-tag {
+  margin-right: 6px;
+  color: var(--text-link);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.news-link {
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease, text-decoration-style 0.2s ease;
+}
+
+.news-link:hover {
+  color: var(--text-link-hover);
+  text-decoration-style: solid;
+}
+
+.news-toggle {
+  display: flex;
+  margin: 20px auto 0;
+}
+
+@media (max-width: 560px) {
+  .news h1 {
+    padding: 6px 0;
+  }
+
+  .news-list {
+    padding: 0;
+  }
+
+  .news-item {
+    grid-template-columns: 14px 1fr;
+    column-gap: 12px;
+    row-gap: 3px;
+    padding-bottom: 20px;
+  }
+
+  .news-date {
+    grid-column: 2;
+    grid-row: 1;
+    text-align: left;
+    font-size: 11.5px;
+  }
+
+  .news-rail {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+  }
+
+  .news-rail::before {
+    bottom: -20px;
+  }
+
+  .news-body {
+    grid-column: 2;
+    grid-row: 2;
+    font-size: 13.5px;
+  }
+}

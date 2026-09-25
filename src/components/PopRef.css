@@ -60,11 +60,12 @@ a.pop-trigger {
 }
 
 .ref-card {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 10px);
+  /* Positioned by PopRef.js against the viewport; parked off-screen until then. */
+  position: fixed;
+  left: -9999px;
+  top: 0;
   z-index: 50;
-  width: min(280px, 85vw);
+  width: min(280px, calc(100vw - 24px));
   padding: 12px 14px;
   border-radius: 10px;
   border: 1px solid var(--border-color);
@@ -83,7 +84,7 @@ a.pop-trigger {
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transform: translateX(-50%) translateY(6px);
+  transform: translateY(6px);
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
@@ -115,24 +116,11 @@ a.pop-trigger {
   text-decoration: underline;
 }
 
-.pop-wrap:hover .ref-card,
-.pop-wrap:focus-within .ref-card,
+/* Visibility is driven by JS (pop-wrap--open) so the card is never revealed
+   before it has been placed. */
 .pop-wrap--open .ref-card {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
+  transform: translateY(0);
   pointer-events: auto;
-}
-
-@media (max-width: 480px) {
-  .ref-card {
-    left: 0;
-    transform: translateY(6px);
-  }
-
-  .pop-wrap:hover .ref-card,
-  .pop-wrap:focus-within .ref-card,
-  .pop-wrap--open .ref-card {
-    transform: translateY(0);
-  }
 }

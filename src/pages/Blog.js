@@ -152,7 +152,7 @@ const Blog = () => {
       <div className="blog-page">
         <h1 className="blog-page-title">Blog</h1>
         <p className="blog-page-subtitle">Technology, trivia, and everything in between.</p>
-        <p>No posts yet. Add a markdown file to <code>public/blogs/</code>.</p>
+        <p className="blog-empty">Nothing published yet — the first posts are on their way.</p>
       </div>
     );
   }

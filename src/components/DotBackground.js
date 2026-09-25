@@ -21,7 +21,7 @@ function isEmptySpace(x, y) {
 
   if (
     el.closest(
-      '.experience-item, .blog-index-item, .blog-post, .project-item, .publication-item, .haiku-card, .awards-section, .profile-picture, .intro-text, .social-icons, .blog-markdown, .creative-header, .haiku-modal, .image-modal'
+      '.experience-item, .blog-index-item, .blog-post, .project-item, .publication-item, .haiku-card, .profile-picture, .intro-text, .social-icons, .blog-markdown, .creative-header, .haiku-modal, .image-modal'
     )
   ) {
     return false;

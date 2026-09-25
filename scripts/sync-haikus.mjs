@@ -6,6 +6,8 @@ const OUT_DIR = path.join(process.cwd(), 'public', 'creative');
 const MANIFEST_PATH = path.join(process.cwd(), 'public', 'creative-manifest.json');
 
 const IMAGE_EXT = new Set(['.png', '.jpg', '.jpeg', '.webp']);
+// Deliberately not shown on the site; skipped so a re-sync doesn't re-add them.
+const EXCLUDED = new Set(['opener']);
 
 await fs.mkdir(OUT_DIR, { recursive: true });
 
@@ -15,8 +17,22 @@ try {
   entries = names
     .filter((name) => IMAGE_EXT.has(path.extname(name).toLowerCase()))
     .filter((name) => !/ copy/i.test(name))
+    .filter((name) => !EXCLUDED.has(path.basename(name, path.extname(name)).toLowerCase()))
     .map((name) => ({ name, fullPath: path.join(SOURCE_DIR, name) }));
 } catch (error) {
+  // The synced images and manifest are committed, so a missing source dir just
+  // means "nothing to refresh from here" — only fail if there is no manifest yet.
+  const hasManifest = await fs
+    .access(MANIFEST_PATH)
+    .then(() => true)
+    .catch(() => false);
+
+  if (hasManifest) {
+    console.warn(`Skipping haiku sync — could not read ${SOURCE_DIR} (${error.code}).`);
+    console.warn('Set HAIKU_SOURCE to your haiku folder to refresh them.');
+    process.exit(0);
+  }
+
   console.error(`Could not read ${SOURCE_DIR}:`, error.message);
   process.exit(1);
 }

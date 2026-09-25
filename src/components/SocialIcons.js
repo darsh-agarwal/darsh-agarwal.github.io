@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { FaGithub, FaLinkedin, FaEnvelope, FaFilePdf } from 'react-icons/fa';
+import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FiDownload } from 'react-icons/fi';
 import { SiLeetcode, SiCodeforces, SiKaggle } from 'react-icons/si';
 import { person } from '../data/profile';
 import { downloadResume } from '../utils/downloadResume';
@@ -42,14 +43,20 @@ const SocialIcons = () => {
             </a>
           );
         })}
+      </div>
+      <div className="resume-cta">
         <button
           type="button"
-          className="social-icons-resume"
+          className="resume-cta-btn"
           onClick={handleResumeDownload}
-          aria-label="Download resume"
-          title="Download resume (PDF)"
+          aria-label="Download CV as PDF"
+          title="Download CV (PDF)"
         >
-          <FaFilePdf aria-hidden="true" />
+          <FiDownload className="resume-cta-icon" aria-hidden="true" />
+          <span className="resume-cta-label">Download CV</span>
+          <span className="resume-cta-ext" aria-hidden="true">
+            PDF
+          </span>
         </button>
       </div>
       <Toast message={toast} onDone={() => setToast('')} />

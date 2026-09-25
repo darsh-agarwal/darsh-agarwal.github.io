@@ -40,15 +40,16 @@
   padding: 15px;
   border: none;
   border-radius: 8px;
-  background-color: var(--bg-card);
+  background-color: var(--bg-card-muted);
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, box-shadow 0.3s ease;
   box-sizing: border-box;
 }
 
 .blog-index-item:hover {
-  background-color: var(--bg-card-hover);
+  background-color: var(--bg-card-muted-hover);
+  box-shadow: 0 0 22px 3px var(--tile-glow);
 }
 
 .blog-index-title {
@@ -85,7 +86,7 @@
 }
 
 .blog-post {
-  background-color: var(--bg-card);
+  background-color: var(--bg-card-muted);
   padding: 20px;
   border-radius: 8px;
 }
@@ -163,4 +164,10 @@
     flex-direction: column;
     align-items: flex-start;
   }
+}
+
+.blog-empty {
+  color: var(--text-muted);
+  font-family: Monaco, Menlo, monospace;
+  font-size: 14px;
 }

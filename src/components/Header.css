@@ -218,11 +218,6 @@
 }
 
 @media (max-width: 480px) {
-  .header-resume-btn {
-    padding: 6px 10px;
-    font-size: 12px;
-  }
-
   .header-theme-toggle {
     width: 30px;
     height: 30px;

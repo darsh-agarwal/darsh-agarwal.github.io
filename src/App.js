@@ -1,10 +1,9 @@
 // App.js
 import React from 'react';
-import { HashRouter as Router, Routes, Route } from 'react-router-dom';
+import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
 import DotBackground from './components/DotBackground';
 import Header from './components/Header';
-import About from './pages/About';
-import MyWork from './pages/MyWork';
+import Home from './pages/Home';
 import Blog from './pages/Blog';
 import Creative from './pages/Creative';
 import './App.css';
@@ -16,8 +15,13 @@ function App() {
       <Header />
       <div className="app-content">
         <Routes>
-          <Route path="/" element={<About />} />
-          <Route path="/my-work" element={<MyWork />} />
+          {/* Home is one page; these routes land on a section of it. */}
+          <Route path="/" element={<Home />} />
+          <Route path="/news" element={<Home />} />
+          <Route path="/experience" element={<Home />} />
+          <Route path="/work" element={<Home />} />
+          {/* Old standalone route, kept so existing links don't break. */}
+          <Route path="/my-work" element={<Navigate to="/work" replace />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/creative" element={<Creative />} />
         </Routes>

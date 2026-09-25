@@ -2,7 +2,7 @@
 .publication-list {
   width: 100%;
   max-width: 800px;
-  margin: 20px 0;
+  margin: 20px 0 40px;
 }
 
 .publication-item {
@@ -10,11 +10,12 @@
   padding: 15px;
   margin-bottom: 15px;
   border-radius: 8px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .publication-item:hover {
   background-color: var(--bg-card-muted-hover);
+  box-shadow: 0 0 22px 3px var(--tile-glow);
 }
 
 .publication-item h3 {
@@ -29,9 +30,16 @@
 }
 
 .publication-item a:hover {
+  text-decoration: underline;
   color: var(--text-link-hover);
 }
 
 .publication-venue {
   color: var(--text-muted);
+}
+
+@media (max-width: 480px) {
+  .publication-item {
+    padding: 12px;
+  }
 }

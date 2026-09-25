@@ -1,0 +1,61 @@
+/* Home.css — single-page layout; each section is reachable via its own route */
+.home-page {
+  width: 100%;
+  max-width: 800px;
+  padding: 0 16px;
+}
+
+.home-section {
+  width: 100%;
+  /* Clears the fixed header when a section is scrolled to */
+  scroll-margin-top: 84px;
+}
+
+.home-section + .home-section {
+  margin-top: 8px;
+}
+
+/* Section layout for #work; the cards themselves are styled by
+   ProjectList.css / PublicationList.css */
+.home-section--work {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.home-section--work h1 {
+  font-size: clamp(24px, 5vw, 32px);
+  width: 100%;
+  text-align: left;
+  margin: 28px 0 20px;
+}
+
+.home-section--work h2 {
+  font-size: clamp(20px, 4vw, 24px);
+  width: 100%;
+  text-align: left;
+  margin-bottom: 20px;
+  color: var(--text-heading);
+}
+
+/* The about block already centres itself; drop the page-level padding it had */
+.home-page .about-header {
+  margin-top: 4%;
+}
+
+@media (max-width: 768px) {
+  .home-section {
+    scroll-margin-top: 76px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-page {
+    padding: 0 8px;
+  }
+
+  .home-section {
+    scroll-margin-top: 72px;
+  }
+}

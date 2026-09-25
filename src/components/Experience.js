@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { FiChevronsDown, FiChevronsUp } from 'react-icons/fi';
 import { experiences } from '../data/profile';
 import ExperienceRole from './ExperienceRole';
 import './Experience.css';
@@ -22,11 +23,13 @@ const Experience = () => {
         <div className="past-work-section">
           <button
             type="button"
-            className="past-work-toggle"
+            className="chevron-toggle"
             aria-expanded={pastWorkOpen}
+            aria-label={pastWorkOpen ? 'Hide earlier roles' : `Show ${pastRoles.length} earlier role${pastRoles.length === 1 ? '' : 's'}`}
+            title={pastWorkOpen ? 'Show less' : 'Earlier roles'}
             onClick={() => setPastWorkOpen((open) => !open)}
           >
-            {pastWorkOpen ? 'hide' : 'more experiences'}
+            {pastWorkOpen ? <FiChevronsUp aria-hidden="true" /> : <FiChevronsDown aria-hidden="true" />}
           </button>
           {pastWorkOpen && (
             <div className="past-work-list">

@@ -1,9 +1,4 @@
-.about-page {
-  width: 100%;
-  max-width: 800px;
-  padding: 0 16px;
-}
-
+/* About.css — the intro block at the top of the home page (#about). */
 .about-header {
   display: flex;
   flex-direction: column;
@@ -65,10 +60,6 @@
 }
 
 @media (max-width: 480px) {
-  .about-page {
-    padding: 0 8px;
-  }
-
   .profile-picture {
     width: 120px;
     height: 120px;

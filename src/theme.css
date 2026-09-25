@@ -33,6 +33,9 @@
   --toast-text: #ffffff;
   --tag-bg: #007bff;
   --tag-text: #ffffff;
+  /* Warm glow cast around a card tile on hover — the orange the experience
+     tiles used to be filled with. Same hue as the profile-picture hover. */
+  --tile-glow: rgba(255, 168, 46, 0.55);
 }
 
 [data-theme='dark'] {
@@ -70,6 +73,8 @@
   --toast-text: #0f1117;
   --tag-bg: #3d8bfd;
   --tag-text: #0f1117;
+  /* Lower alpha — a glow reads much stronger against the dark page */
+  --tile-glow: rgba(255, 168, 46, 0.38);
 }
 
 *,

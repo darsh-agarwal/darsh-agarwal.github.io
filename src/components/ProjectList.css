@@ -2,7 +2,7 @@
 .project-list {
   width: 100%;
   max-width: 800px;
-  margin: 20px 0;
+  margin: 20px 0 40px;
 }
 
 .project-item {
@@ -10,11 +10,22 @@
   padding: 15px;
   margin-bottom: 15px;
   border-radius: 8px;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .project-item:hover {
   background-color: var(--bg-card-muted-hover);
+  box-shadow: 0 0 22px 3px var(--tile-glow);
+}
+
+.project-item a {
+  text-decoration: none;
+  color: var(--text-link);
+}
+
+.project-item a:hover {
+  text-decoration: underline;
+  color: var(--text-link-hover);
 }
 
 .project-item h3 {
@@ -28,4 +39,10 @@
   color: var(--text-subtle);
   font-size: 14px;
   font-style: italic;
+}
+
+@media (max-width: 480px) {
+  .project-item {
+    padding: 12px;
+  }
 }

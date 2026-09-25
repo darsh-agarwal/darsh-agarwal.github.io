@@ -17,6 +17,7 @@ const ExpandableText = ({
   className = '',
   expandLabel = 'Show details',
   collapseLabel = 'Hide details',
+  keepSummaryWhenExpanded = false,
 }) => {
   const [expanded, setExpanded] = useState(false);
   const controlId = useId();
@@ -27,7 +28,9 @@ const ExpandableText = ({
 
   return (
     <div className={`expandable-text ${className}`.trim()}>
-      {!expanded && <p className="expandable-text-summary">{line}</p>}
+      {(!expanded || keepSummaryWhenExpanded) && (
+        <p className="expandable-text-summary">{line}</p>
+      )}
       {expanded && (
         <ul id={controlId} className="expandable-text-list">
           {items.map((item, index) => (

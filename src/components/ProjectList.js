@@ -11,7 +11,6 @@ const ProjectList = () => {
 
   return (
     <div className="project-list">
-      <h2>Projects</h2>
       {projects.map((project) => (
         <div key={project.id} className="project-item">
           <h3>{project.name}</h3>
