@@ -8,7 +8,7 @@ I had the fortune to attend the 40th Conference on Neural Information Processing
 I presented my work on training-free methods for climate variable interpolation in areas with sparse sensor networks at the Tackling Climate Change With ML workshop by CCAI. You can read it [here](https://ccai-papers.s3.us-east-1.amazonaws.com/neurips2026/120/paper.pdf).\
 [CCAI](https://www.climatechange.ai/) are doing great work at the intersection of AI and sustainability. I would highly recommend everyone checking them out!
 
-![Darsh presenting his poster at the CCAI workshop at NeurIPS 2026](/blogs/neurips-2026/presenting.jpg)\
+![Darsh presenting his poster at the CCAI workshop at NeurIPS 2026](/blogs/neurips-2026/poster.jpeg)\
 *Presenting at the Tackling Climate Change with Machine Learning workshop.*
 
 _Below are my thoughts and experiences accounted._
@@ -55,7 +55,7 @@ Honestly, I learnt a lot. From the latest in AI research to how to conduct resea
 **The highlights were the workshops**. Unfiltered focused ideas with no pressure to be polished, driven by people who are really passionate about their niche, are great to broaden your perspective with.\
 I would definitely recommend people to attend more such conferences.
 
-![A koala really upclose](/blogs/neurips-2026/koala.jpg)\
+![A koala really upclose](/blogs/neurips-2026/koala.jpeg)\
 *The real reason for the trip.*
 
 Australia was fun as well. Great transportation, and a beautiful coastline. Not to mention the wonderous native fauna (some would say koalas were the primary reason for my visit :p) 
