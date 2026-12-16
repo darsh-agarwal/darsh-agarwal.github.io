@@ -1,6 +1,6 @@
 // App.js
-import React from 'react';
-import { HashRouter as Router, Routes, Route, Navigate } from 'react-router-dom';
+import React, { useEffect, useRef } from 'react';
+import { HashRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import DotBackground from './components/DotBackground';
 import Header from './components/Header';
 import Home from './pages/Home';
@@ -12,9 +12,27 @@ import './App.css';
 // Date of the last commit, stamped in by the build script (unset under `npm start`).
 const lastUpdated = process.env.REACT_APP_LAST_UPDATED;
 
+// GoatCounter counts the first page view itself (see public/index.html); this
+// counts each in-app route change after that, e.g. opening a blog post.
+function PageViews() {
+  const { pathname, search } = useLocation();
+  const firstView = useRef(true);
+
+  useEffect(() => {
+    if (firstView.current) {
+      firstView.current = false;
+      return;
+    }
+    window.goatcounter?.count?.();
+  }, [pathname, search]);
+
+  return null;
+}
+
 function App() {
   return (
     <Router>
+      <PageViews />
       <DotBackground />
       <Header />
       <div className="app-content">

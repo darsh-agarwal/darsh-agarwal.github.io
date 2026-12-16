@@ -13,9 +13,3 @@ export const withBasePath = (path) => {
   const base = getPublicBasePath();
   return `${base}${normalizedPath}`;
 };
-
-export const buildHashRouteUrl = (route) => {
-  if (typeof window === 'undefined') return '';
-  const cleanRoute = route.startsWith('/') ? route : `/${route}`;
-  return `${window.location.origin}${getPublicBasePath()}/#${cleanRoute}`;
-};

@@ -146,6 +146,30 @@
   font-size: 14px;
 }
 
+/* Same treatment as links in the Experience summaries. */
+.blog-markdown a {
+  color: var(--text-link);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+  transition: color 0.2s ease;
+}
+
+.blog-markdown a:hover {
+  color: var(--text-link-hover);
+  text-decoration-style: solid;
+}
+
+.blog-markdown blockquote {
+  margin: 1em 0;
+  padding: 2px 0 2px 16px;
+  border-left: 3px solid var(--text-link);
+  color: var(--text-secondary);
+}
+
+.blog-markdown blockquote p {
+  margin: 0.4em 0;
+}
+
 @media (max-width: 480px) {
   .blog-page {
     padding: 0 12px;

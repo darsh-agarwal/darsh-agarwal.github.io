@@ -26,7 +26,7 @@
     "eject": "react-scripts eject",
     "new:post": "node scripts/new-post.mjs",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+    "deploy": "gh-pages -d build --nojekyll"
   },
   "eslintConfig": {
     "extends": [

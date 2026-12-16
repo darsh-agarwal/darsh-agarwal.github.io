@@ -7,7 +7,7 @@
     <meta name="theme-color" content="#000000" />
     <meta
       name="description"
-      content="Darsh Agarwal — Applied ML Scientist working on representation learning, embeddings, and causal reasoning."
+      content="Darsh Agarwal, Applied ML Researcher working on representation learning, embeddings, and causal reasoning."
     />
     <meta name="referrer" content="no-referrer-when-downgrade" />
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
@@ -21,22 +21,22 @@
     -->
     <meta property="og:type" content="profile" />
     <meta property="og:site_name" content="Darsh Agarwal" />
-    <meta property="og:title" content="Darsh Agarwal — Applied ML Scientist" />
+    <meta property="og:title" content="Darsh Agarwal - Applied ML Researcher" />
     <meta
       property="og:description"
-      content="Applied Machine Learning Scientist at Meesho, working on representation learning, embeddings, and large-scale retrieval."
+      content="Applied Machine Learning Researcher at Meesho, working on representation learning, embeddings, and large-scale retrieval."
     />
     <meta property="og:url" content="https://darsh-agarwal.github.io/" />
     <meta property="og:image" content="https://darsh-agarwal.github.io/og-card.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Darsh Agarwal — Applied Machine Learning Scientist at Meesho" />
+    <meta property="og:image:alt" content="Darsh Agarwal, Applied Machine Learning Researcher at Meesho" />
 
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Darsh Agarwal — Applied ML Scientist" />
+    <meta name="twitter:title" content="Darsh Agarwal - Applied ML Researcher" />
     <meta
       name="twitter:description"
-      content="Applied Machine Learning Scientist at Meesho, working on representation learning, embeddings, and large-scale retrieval."
+      content="Applied Machine Learning Researcher at Meesho, working on representation learning, embeddings, and large-scale retrieval."
     />
     <meta name="twitter:image" content="https://darsh-agarwal.github.io/og-card.png" />
 
@@ -50,12 +50,13 @@
         "@type": "Person",
         "name": "Darsh Agarwal",
         "url": "https://darsh-agarwal.github.io/",
-        "jobTitle": "Data Scientist",
+        "jobTitle": "Applied ML Researcher",
         "worksFor": { "@type": "Organization", "name": "Meesho", "url": "https://www.meesho.com/" },
         "alumniOf": { "@type": "CollegeOrUniversity", "name": "PES University" },
         "sameAs": [
           "https://github.com/darsh-agarwal",
-          "https://www.linkedin.com/in/darshagarwal"
+          "https://www.linkedin.com/in/darshagarwal",
+          "https://x.com/dash_406"
         ]
       }
     </script>
@@ -73,7 +74,37 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
-    <title>Darsh Agarwal - Applied ML Scientist</title>
+    <title>Darsh Agarwal - Applied ML Researcher</title>
+
+    <!--
+      GoatCounter visitor stats: https://darshagarwal.goatcounter.com
+      path: count each hash route (#/blog?post=x) as its own page instead of "/".
+      referrer: a /blog/<slug>/ share page hands over where the visitor really came
+      from (e.g. LinkedIn), since its redirect would otherwise hide it.
+      In-app navigation is counted from src/App.js; localhost is never counted.
+    -->
+    <script>
+      (function () {
+        var shared = null;
+        try {
+          shared = sessionStorage.getItem('gc-referrer');
+          sessionStorage.removeItem('gc-referrer');
+        } catch (e) {}
+        window.goatcounter = {
+          path: function (p) {
+            return location.hash.slice(1) || p;
+          },
+          referrer: function (r) {
+            return shared !== null ? shared : r;
+          },
+        };
+      })();
+    </script>
+    <script
+      data-goatcounter="https://darshagarwal.goatcounter.com/count"
+      async
+      src="https://gc.zgo.at/count.js"
+    ></script>
     <script>
       (function () {
         var stored = localStorage.getItem('theme');

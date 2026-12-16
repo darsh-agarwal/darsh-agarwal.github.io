@@ -76,7 +76,8 @@
   color: #f9a41d;
 }
 
-.social-icons .gh:hover {
+.social-icons .gh:hover,
+.social-icons .x:hover {
   color: var(--text-heading);
 }
 

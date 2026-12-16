@@ -3,7 +3,7 @@ import ReactMarkdown from 'react-markdown';
 import { FiCalendar, FiClock, FiShare2 } from 'react-icons/fi';
 import { useLocation, useNavigate } from 'react-router-dom';
 import Toast from '../components/Toast';
-import { buildHashRouteUrl, withBasePath } from '../utils/sitePaths';
+import { withBasePath } from '../utils/sitePaths';
 import { stripFrontmatter } from '../utils/frontmatter';
 import { readingTimeFromText } from '../utils/readTime';
 import './Blog.css';
@@ -69,7 +69,8 @@ const Blog = () => {
       .then((posts) => {
         const withMeta = posts.map((post) => ({
           ...post,
-          shareUrl: buildHashRouteUrl(`/blog?post=${encodeURIComponent(post.slug)}`),
+          // The static share page (see generate-blog-manifest.mjs), so link previews show this post.
+          shareUrl: `${window.location.origin}${withBasePath(`/blog/${encodeURIComponent(post.slug)}/`)}`,
         }));
         setEntries(withMeta);
       })

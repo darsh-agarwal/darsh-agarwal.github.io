@@ -12,6 +12,7 @@ export const person = {
   social: [
     { id: 'gh', label: 'GitHub', href: 'https://github.com/darsh-agarwal', icon: 'github' },
     { id: 'lin', label: 'LinkedIn', href: 'https://linkedin.com/in/darshagarwal', icon: 'linkedin' },
+    { id: 'x', label: 'X (Twitter)', href: 'https://x.com/dash_406', icon: 'x' },
     { id: 'mail', label: 'Email', href: 'mailto:darshbloxx95@hotmail.com', icon: 'email' },
     // { id: 'lc', label: 'LeetCode', href: 'https://leetcode.com/darshbloxx95', icon: 'leetcode' },
     // {

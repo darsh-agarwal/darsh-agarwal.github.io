@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { FaGithub, FaLinkedin, FaEnvelope } from 'react-icons/fa';
+import { FaXTwitter } from 'react-icons/fa6';
 import { FiDownload } from 'react-icons/fi';
 import { SiLeetcode, SiCodeforces, SiKaggle } from 'react-icons/si';
 import { person } from '../data/profile';
@@ -10,6 +11,7 @@ import './SocialIcons.css';
 const ICONS = {
   github: FaGithub,
   linkedin: FaLinkedin,
+  x: FaXTwitter,
   email: FaEnvelope,
   leetcode: SiLeetcode,
   codeforces: SiCodeforces,

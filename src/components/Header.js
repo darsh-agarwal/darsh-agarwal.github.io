@@ -1,16 +1,17 @@
 import React, { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { getTheme, toggleTheme } from '../utils/theme';
+import { withBasePath } from '../utils/sitePaths';
 import './SiteButton.css';
 import './Header.css';
 
-// The first three scroll to a section of the single home page; the last is
-// its own page.
+// The first three scroll to a section of the single home page; the rest are
+// their own pages.
 const NAV_ITEMS = [
   { to: '/', label: 'About Me' },
   { to: '/experience', label: 'Experience' },
   { to: '/work', label: 'My Work' },
-  // Blog hidden until the first post; the /blog route still works.
+  { to: '/blog', label: 'Blog' },
   { to: '/creative', label: 'Creative' },
 ];
 
@@ -18,6 +19,16 @@ const Header = () => {
   const location = useLocation();
   const [theme, setTheme] = useState(getTheme);
   const [menuOpen, setMenuOpen] = useState(false);
+  // Blog stays out of the nav until the first post exists (the route always works).
+  const [hasPosts, setHasPosts] = useState(false);
+  const navItems = NAV_ITEMS.filter(({ to }) => to !== '/blog' || hasPosts);
+
+  useEffect(() => {
+    fetch(withBasePath('/blog-manifest.json'))
+      .then((response) => (response.ok ? response.json() : []))
+      .then((posts) => setHasPosts(posts.length > 0))
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     setMenuOpen(false);
@@ -57,7 +68,7 @@ const Header = () => {
           </button>
 
           <ul className="header-nav header-nav--desktop">
-            {NAV_ITEMS.map(({ to, label }) => navLink(to, label))}
+            {navItems.map(({ to, label }) => navLink(to, label))}
             <li>
               <button
                 type="button"
@@ -107,7 +118,7 @@ const Header = () => {
           </button>
         </div>
         <ul className="header-drawer-nav">
-          {NAV_ITEMS.map(({ to, label }) => navLink(to, label, 'header-drawer-link'))}
+          {navItems.map(({ to, label }) => navLink(to, label, 'header-drawer-link'))}
         </ul>
       </aside>
     </>
