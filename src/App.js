@@ -6,7 +6,11 @@ import Header from './components/Header';
 import Home from './pages/Home';
 import Blog from './pages/Blog';
 import Creative from './pages/Creative';
+import { person } from './data/profile';
 import './App.css';
+
+// Date of the last commit, stamped in by the build script (unset under `npm start`).
+const lastUpdated = process.env.REACT_APP_LAST_UPDATED;
 
 function App() {
   return (
@@ -26,6 +30,19 @@ function App() {
           <Route path="/creative" element={<Creative />} />
         </Routes>
       </div>
+      <footer className="site-footer">
+        © {lastUpdated ? lastUpdated.slice(0, 4) : new Date().getFullYear()} {person.name}
+        {lastUpdated && (
+          <>
+            {' · '}Last updated{' '}
+            {new Date(`${lastUpdated}T00:00:00`).toLocaleDateString('en-US', {
+              month: 'short',
+              day: 'numeric',
+              year: 'numeric',
+            })}
+          </>
+        )}
+      </footer>
     </Router>
   );
 }

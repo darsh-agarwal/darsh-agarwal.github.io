@@ -21,7 +21,7 @@
     "prestart": "npm run generate:blog && npm run sync:haikus",
     "prebuild": "npm run generate:blog && npm run sync:haikus",
     "start": "react-scripts start",
-    "build": "react-scripts build",
+    "build": "REACT_APP_LAST_UPDATED=$(git log -1 --format=%cs) react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
     "new:post": "node scripts/new-post.mjs",
