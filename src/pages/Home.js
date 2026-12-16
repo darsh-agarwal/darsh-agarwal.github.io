@@ -54,10 +54,9 @@ const Home = () => {
           <SocialIcons />
           <div className="intro-text">
             <p>
-              Hi! I&apos;m an Applied Machine Learning Scientist at Meesho, working on
-              Representation Learning problems such as entity embeddings and semantic IDs for
-              large-scale retrieval and personalization. Beyond embeddings, I&apos;m interested in
-              causal ML and probabilistic graphs to drive smarter decisions and help machines
+              Hi! I&apos;m an Applied Machine Learning Scientist at Meesho, working on Generative Recommendation and
+              Representation Learning problems for large-scale personalization. Beyond embeddings, I&apos;m interested in
+              Descision Models and probabilistic graphs to drive smarter decisions and help machines
               reason better. My vision with AI is to make it think{' '}
               <PopRef
                 variant="humanly"
