@@ -30,7 +30,7 @@ export const news = [
     date: '2026-09',
     tag: 'paper',
     text: "To ML or not To ML? training-Free Spatial Interpolation for Sparse Climate Monitoring accepted at NeurIPS'2026, Tackling climate change with machine learning (TCCML) workshop by CCAI!",
-    href: 'https://www.climatechange.ai/papers/neurips2026/120',
+    href: 'https://www.climatechange.ai/papers/neurips2026/120/paper.pdf',
   },
   {
     // TODO: set the quarter this was awarded
