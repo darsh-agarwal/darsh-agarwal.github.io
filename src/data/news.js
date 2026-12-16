@@ -29,7 +29,7 @@ export const news = [
     id: 'Neurips',
     date: '2026-09',
     tag: 'milestone',
-    text: "Presented and attended @ NeurIPS 2026. Read the blog post!",
+    text: "Presented at and attended @ NeurIPS 2026. Read the blog post!",
     href: 'https://darsh-agarwal.github.io/#/blog?post=neurips_2026',
   },
   {
