@@ -13,7 +13,7 @@ I presented my work on training-free methods for climate variable interpolation 
 
 _Below are my thoughts and experiences accounted._
 
-## the conference
+## The conference
 
 NeurIPS is one of the world's premier annual conferences for machine learning, artificial intelligence, and computational neuroscience. 
 
@@ -23,7 +23,7 @@ It was heartwarming to see the global community come together for this event.
 
 ## Where AI is?
 
-### the LLM horizon
+### The LLM horizon
 In terms of SOTA models, while there have been incremental innovations in architectures, significant ones in harnesses applying these models, the biggest leap is definitely the data used for pre-training. My understanding of the consensus is 
 that is the latest commercially available LLMs are not necessarily capable of building genuinely new knowledge. However, they have become very good at rearranging and retrieving information already shared with them.\
 Hence, most _frontier_ and [_neo_](https://hellofig.io/blog/what-is-a-neolab) Labs are willing to source vast quantities of data of the highest quality, whatever the cost may be. This was evident from the staggering presence of data providers sponsoring NeurIPS,
