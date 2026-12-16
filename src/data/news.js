@@ -25,6 +25,13 @@
 // left in the Experience bullets — see the note in the repo history if unsure.
 
 export const news = [
+   {
+    id: 'Neurips',
+    date: '2026-09',
+    tag: 'milestone',
+    text: "Presented and attended @ NeurIPS 2026. Read the blog post!",
+    href: 'https://darsh-agarwal.github.io/#/blog?post=neurips_2026',
+  },
   {
     id: 'TCCML-To ML or not To ML',
     date: '2026-09',
